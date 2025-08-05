@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Karir - Portal Lamaran Kerja</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6bff;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ff6b6b;
+            --dark-color: #343a40;
+            --light-color: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #6c5ce7);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+        
+        .hero {
+            background-color: var(--light-color);
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80') center/cover;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--dark-color);
+        }
+        
+        .job-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .category-btn {
+            padding: 12px 20px;
+            background-color: var(--light-color);
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .category-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 107, 255, 0.3);
+        }
+        
+        .category-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        
+        .search-bar {
+            display: flex;
+            background-color: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+        
+        .search-bar button {
+            padding: 0 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .search-bar button:hover {
+            background-color: #3a5ae8;
+        }
+        
+        .job-form-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .job-form-container h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .file-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(74, 107, 255, 0.05);
+        }
+        
+        .file-upload i {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .file-upload p {
+            margin-bottom: 10px;
+        }
+        
+        .file-upload input {
+            display: none;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #3a5ae8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 107, 255, 0.3);
+        }
+        
+        .job-listings {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 15px auto 0;
+        }
+        
+        .job-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary-color);
+        }
+        
+        .job-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .job-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .job-meta i {
+            color: var(--primary-color);
+        }
+        
+        .job-description {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .apply-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .apply-btn:hover {
+            background-color: #3a5ae8;
+            transform: translateY(-2px);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card i {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .job-categories {
+                gap: 10px;
+            }
+            
+            .category-btn {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+        }
+        
+        /* 3D Effect */
+        .job-form-container {
+            transform: perspective(1000px) rotateY(0deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .job-form-container:hover {
+            transform: perspective(1000px) rotateY(5deg);
+        }
+        
+        .job-card {
+            transform: perspective(1000px) rotateX(0deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .job-card:hover {
+            transform: perspective(1000px) rotateX(5deg);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-briefcase"></i>
+                <span>ATS Karir</span>
+            </div>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/aditya_ats/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/6285785194145" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Temukan Pekerjaan Impian Anda</h1>
+            <p>Bergabunglah dengan perusahaan terbaik di Indonesia dan wujudkan karir yang Anda impikan</p>
+            
+            <div class="job-categories">
+                <button class="category-btn active">Semua</button>
+                <button class="category-btn">Kerja Remote</button>
+                <button class="category-btn">Fresh Graduate</button>
+                <button class="category-btn">Kerja Kantor</button>
+                <button class="category-btn">Lapangan</button>
+                <button class="category-btn">BUMN</button>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" placeholder="Cari berdasarkan perusahaan, posisi, atau keahlian...">
+                    <button><i class="fas fa-search"></i> Cari</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="container">
+        <div class="job-form-container">
+            <h2>Formulir Lamaran Kerja</h2>
+            <form id="jobApplicationForm">
+                <div class="form-group">
+                    <label for="companyName">Nama Perusahaan</label>
+                    <input type="text" id="companyName" placeholder="Masukkan nama perusahaan" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="jobPosition">Posisi yang Dilamar</label>
+                    <input type="text" id="jobPosition" placeholder="Masukkan posisi pekerjaan" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="workAddress">Alamat Kantor</label>
+                    <input type="text" id="workAddress" placeholder="Masukkan alamat kantor" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="jobRequirements">Syarat Pekerjaan</label>
+                    <textarea id="jobRequirements" placeholder="Masukkan persyaratan pekerjaan" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicantName">Nama Lengkap</label>
+                    <input type="text" id="applicantName" placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicantEmail">Email</label>
+                    <input type="email" id="applicantEmail" placeholder="Masukkan email Anda" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicantPhone">Nomor Telepon</label>
+                    <input type="tel" id="applicantPhone" placeholder="Masukkan nomor telepon Anda" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Unggah CV/Resume</label>
+                    <div class="file-upload" id="cvUpload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Seret file ke sini atau klik untuk mengunggah</p>
+                        <span class="file-info">Format: PDF, DOC, DOCX (Maks. 5MB)</span>
+                        <input type="file" id="cvFile" accept=".pdf,.doc,.docx" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Kirim Lamaran</button>
+            </form>
+        </div>
+        
+        <section class="job-listings">
+            <h2 class="section-title">Lowongan Terbaru</h2>
+            
+            <div class="job-card">
+                <h3>Personal Trainer - Cibubur</h3>
+                <div class="job-meta">
+                    <span><i class="fas fa-building"></i> Fitness First</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Cibubur, Jakarta Timur</span>
+                    <span><i class="fas fa-money-bill-wave"></i> Rp 5.000.000 - Rp 8.000.000</span>
+                </div>
+                <div class="job-description">
+                    <p>Kami mencari Personal Trainer bersertifikat untuk bergabung dengan tim kami. Tanggung jawab termasuk membuat program latihan khusus untuk klien, memotivasi klien, dan memastikan keselamatan selama sesi latihan.</p>
+                </div>
+                <button class="apply-btn">Lamar Sekarang</button>
+            </div>
+            
+            <div class="job-card">
+                <h3>Sales Executive Manado</h3>
+                <div class="job-meta">
+                    <span><i class="fas fa-building"></i> PT Rajawali Hiyoto</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Manado, Sulawesi Utara</span>
+                    <span><i class="fas fa-money-bill-wave"></i> Rp 4.500.000 + Komisi</span>
+                </div>
+                <div class="job-description">
+                    <p>Dibutuhkan Sales Executive untuk wilayah Manado. Persyaratan: memiliki SIM A/C, pengalaman di bidang sales min. 1 tahun, mampu bekerja mandiri dan mencapai target.</p>
+                </div>
+                <button class="apply-btn">Lamar Sekarang</button>
+            </div>
+            
+            <div class="job-card">
+                <h3>English Teacher</h3>
+                <div class="job-meta">
+                    <span><i class="fas fa-building"></i> PT. Imperial Dream Education</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Jakarta Selatan</span>
+                    <span><i class="fas fa-money-bill-wave"></i> Rp 6.000.000 - Rp 9.000.000</span>
+                </div>
+                <div class="job-description">
+                    <p>Membutuhkan guru bahasa Inggris untuk mengajar siswa SD-SMA. Kualifikasi: lulusan S1 Pendidikan Bahasa Inggris/Pendidikan lainnya, memiliki sertifikat TOEFL/IELTS, pengalaman mengajar minimal 2 tahun.</p>
+                </div>
+                <button class="apply-btn">Lamar Sekarang</button>
+            </div>
+        </section>
+        
+        <section class="features-section">
+            <h2 class="section-title">Kenapa Memilih ATS Karir?</h2>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Proses Cepat</h3>
+                    <p>Lamaran Anda langsung terkirim ke HRD perusahaan melalui WhatsApp atau Email tanpa penundaan.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Aman dan Terpercaya</h3>
+                    <p>Data pribadi Anda terlindungi dan hanya digunakan untuk keperluan lamaran pekerjaan.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Perusahaan Berkualitas</h3>
+                    <p>Bekerja sama dengan ribuan perusahaan terbaik di berbagai industri di Indonesia.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Loker</h3>
+                    <ul>
+                        <li><a href="#">Loker berdasarkan Industri</a></li>
+                        <li><a href="#">Loker berdasarkan Lokasi</a></li>
+                        <li><a href="#">Loker berdasarkan Posisi</a></li>
+                        <li><a href="#">Loker Penuh Waktu</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Untuk Perusahaan</h3>
+                    <ul>
+                        <li><a href="#">ATS & Job Portal</a></li>
+                        <li><a href="#">HRIS</a></li>
+                        <li><a href="#">Jadwalkan Demo</a></li>
+                        <li><a href="#">Harga</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Tentang Kami</h3>
+                    <ul>
+                        <li><a href="#">Cerita Kami</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Gabung dengan Tim</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Hubungi Kami</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Magetan jawa timur Indonesia</li>
+                        <li><i class="fas fa-globe"></i> Magetan Boss, 088913</li>
+                        <li><i class="fas fa-phone"></i> 085785194145</li>
+                        <li><i class="fas fa-envelope"></i> jonggrang1922@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 ATS Karir. All rights reserved</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Category buttons
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    // Here you would filter jobs based on category
+                });
+            });
+            
+            // File upload
+            const cvUpload = document.getElementById('cvUpload');
+            const cvFile = document.getElementById('cvFile');
+            const fileInfo = cvUpload.querySelector('.file-info');
+            
+            cvUpload.addEventListener('click', function() {
+                cvFile.click();
+            });
+            
+            cvFile.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    fileInfo.textContent = this.files[0].name;
+                }
+            });
+            
+            // Drag and drop
+            cvUpload.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.style.borderColor = '#4a6bff';
+                this.style.backgroundColor = 'rgba(74, 107, 255, 0.1)';
+            });
+            
+            cvUpload.addEventListener('dragleave', function() {
+                this.style.borderColor = '#ddd';
+                this.style.backgroundColor = 'transparent';
+            });
+            
+            cvUpload.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.style.borderColor = '#ddd';
+                this.style.backgroundColor = 'transparent';
+                
+                if (e.dataTransfer.files.length > 0) {
+                    cvFile.files = e.dataTransfer.files;
+                    fileInfo.textContent = e.dataTransfer.files[0].name;
+                }
+            });
+            
+            // Form submission
+            const jobForm = document.getElementById('jobApplicationForm');
+            jobForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const companyName = document.getElementById('companyName').value;
+                const jobPosition = document.getElementById('jobPosition').value;
+                const applicantName = document.getElementById('applicantName').value;
+                const applicantEmail = document.getElementById('applicantEmail').value;
+                const applicantPhone = document.getElementById('applicantPhone').value;
+                
+                // Here you would normally send this data to a server
+                // For demo purposes, we'll just show an alert
+                alert(`Lamaran untuk ${jobPosition} di ${companyName} berhasil dikirim!\n\nKami akan menghubungi Anda melalui email (${applicantEmail}) atau WhatsApp (${applicantPhone}) segera.`);
+                
+                // Reset form
+                jobForm.reset();
+                fileInfo.textContent = 'Format: PDF, DOC, DOCX (Maks. 5MB)';
+            });
+            
+            // Apply buttons for sample jobs
+            const applyBtns = document.querySelectorAll('.apply-btn');
+            applyBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const jobTitle = this.closest('.job-card').querySelector('h3').textContent;
+                    const companyName = this.closest('.job-card').querySelector('.job-meta span:first-child').textContent.replace(' ', '');
+                    
+                    alert(`Anda akan melamar untuk posisi ${jobTitle} di ${companyName}. Silakan isi formulir lamaran di atas.`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
